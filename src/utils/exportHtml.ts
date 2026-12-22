@@ -486,7 +486,7 @@ export function generateStandaloneHtml(content: SiteContent): string {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#526071]">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
         <a href="#/" data-route="home" class="inline-flex items-center shrink-0" title="${escapeAttr(content.brand.name)}">
-          ${renderLogoHtml(content.brand.logoImage, content.brand.name, 'h-14 sm:h-16 w-auto max-w-[260px] object-contain')}
+          ${renderLogoHtml(content.brand.logoImage, content.brand.name, 'h-11 sm:h-12 w-auto max-w-[200px] object-contain')}
         </a>
         <span aria-hidden="true" class="text-[#E6E0D6]">|</span>
         <div>© ${new Date().getFullYear()} <span id="footer-admin-trigger" class="select-none">${escapeHtml(content.contact.company)}</span> · ${escapeHtml(content.contact.address)} · <span class="text-[#D95D39] font-medium" data-edit>${escapeHtml(content.brand.motto)}</span> · ${escapeHtml(content.contact.footerNote)}</div>

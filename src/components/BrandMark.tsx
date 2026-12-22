@@ -16,9 +16,9 @@ const SIZE_CLASSES: Record<BrandMarkSize, { img: string; svg: string; text: stri
     text: 'font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#1E293B]',
   },
   'footer-1x': {
-    img: 'h-14 sm:h-16 w-auto max-w-[260px] object-contain',
-    svg: 'w-12 h-12 shrink-0',
-    text: 'font-display text-2xl font-semibold tracking-tight text-[#1E293B]',
+    img: 'h-11 sm:h-12 w-auto max-w-[200px] object-contain',
+    svg: 'w-9 h-9 shrink-0',
+    text: 'font-display text-xl font-semibold tracking-tight text-[#1E293B]',
   },
   'section-sm': {
     img: 'h-6 sm:h-7 w-auto max-w-[125px] object-contain opacity-90',
