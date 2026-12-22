@@ -1,0 +1,6 @@
+{
+  "name": "Infra Viva",
+  "description": "Infra kabine INFRA VIVA, INFRA VIVA CIRCEL (patentirana infra kabina brez sten), INFRA VIVA CIRCEL Oxiterm, INFRA VIVA 1, 2 in Waon, MOBI INFRA TERAPEVTSKI GRELCI, vgradni infra grelci ABC, LavaTech in w IRA za nadgradnjo finskih savn ter dodatki z zidaki Himalaya soli z RGB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
