@@ -245,8 +245,8 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#1E293B]">
       {/* Hidden Admin Top Bar */}
       {isAdmin && (
-        <div className="sticky top-0 z-50 bg-[#1E293B] text-white border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[44px] py-2 flex flex-wrap items-center justify-between gap-3">
+        <div className="relative lg:sticky lg:top-0 z-50 bg-[#1E293B] text-white border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[44px] py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
             <div className="text-xs sm:text-sm font-medium flex items-center gap-2 whitespace-nowrap">
               <span className="font-semibold text-[#F4A68E]">Admin način aktiven</span>
               <span className="hidden sm:inline text-white/60">·</span>
@@ -379,15 +379,15 @@ export default function App() {
         ) : (
           <div className="animate-page-enter">
             {/* HERO SECTION */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-14 lg:pb-20">
-              <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-12 sm:pt-10 sm:pb-14 lg:pt-14 lg:pb-20">
+              <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
                 <div className="lg:col-span-6 flex flex-col justify-center">
                   <EditableText
                     as="h1"
                     value={content.hero.headline}
                     onChange={(v) => setContent((p) => ({ ...p, hero: { ...p.hero, headline: v } }))}
                     isAdmin={isAdmin}
-                    className="font-display text-[clamp(2.2rem,4.1vw,3.5rem)] leading-[1.08] tracking-tight text-[#1E293B]"
+                    className="font-display text-[clamp(1.85rem,4.1vw,3.5rem)] leading-[1.08] tracking-tight text-[#1E293B]"
                   />
                   <EditableText
                     as="p"
@@ -395,13 +395,13 @@ export default function App() {
                     value={content.hero.subheadline}
                     onChange={(v) => setContent((p) => ({ ...p, hero: { ...p.hero, subheadline: v } }))}
                     isAdmin={isAdmin}
-                    className="mt-5 font-display text-xl sm:text-2xl leading-snug text-[#D95D39] max-w-xl"
+                    className="mt-4 sm:mt-5 font-display text-lg sm:text-2xl leading-snug text-[#D95D39] max-w-xl"
                   />
 
-                  <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                  <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
                     <a
                       href="#ponudba"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#D95D39] hover:bg-[#BF4A28] text-white text-sm font-medium transition-colors whitespace-nowrap group"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] w-full sm:w-auto rounded-lg bg-[#D95D39] hover:bg-[#BF4A28] text-white text-sm font-medium transition-colors whitespace-nowrap group"
                     >
                       <span>{content.hero.primaryCta}</span>
                       <ArrowRight
@@ -411,7 +411,7 @@ export default function App() {
                     </a>
                     <a
                       href="#kontakt"
-                      className="inline-flex items-center px-5 py-3 rounded-lg border border-[#E6E0D6] bg-white hover:border-[#1E293B]/35 text-[#1E293B] text-sm font-medium transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center px-5 py-3 min-h-[46px] w-full sm:w-auto rounded-lg border border-[#E6E0D6] bg-white hover:border-[#1E293B]/35 text-[#1E293B] text-sm font-medium transition-colors whitespace-nowrap"
                     >
                       {content.hero.secondaryCta}
                     </a>
@@ -419,7 +419,7 @@ export default function App() {
                 </div>
 
                 <div className="lg:col-span-6">
-                  <div className="relative h-full min-h-[280px] aspect-[16/10] lg:aspect-auto rounded-2xl overflow-hidden bg-[#EFE9DF] border border-[#E6E0D6] shadow-[0_20px_50px_-24px_rgba(30,41,59,0.2)] group">
+                  <div className="relative h-full min-h-[220px] sm:min-h-[280px] aspect-[16/10] lg:aspect-auto rounded-2xl overflow-hidden bg-[#EFE9DF] border border-[#E6E0D6] shadow-[0_20px_50px_-24px_rgba(30,41,59,0.2)] group">
                     {content.hero.image ? (
                       <img
                         src={content.hero.image}
@@ -522,7 +522,7 @@ export default function App() {
             {/* DEDICATED SPOTLIGHT — INFRA VIVA CIRCLE: Infrardeča kabina brez sten */}
             <section
               id="circle"
-              className="scroll-mt-36 py-16 lg:py-24 bg-white border-t border-[#E6E0D6]"
+              className="scroll-mt-24 lg:scroll-mt-36 py-12 sm:py-16 lg:py-24 bg-white border-t border-[#E6E0D6]"
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <Reveal className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -561,7 +561,7 @@ export default function App() {
                           }))
                         }
                         isAdmin={isAdmin}
-                        className="mt-3 font-display text-3xl sm:text-4xl text-[#1E293B] tracking-tight leading-tight"
+                        className="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl text-[#1E293B] tracking-tight leading-tight"
                       />
                     </div>
 
@@ -655,21 +655,21 @@ export default function App() {
                       </ul>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
                       <button
                         type="button"
                         onClick={() => handleOpenProductPage('circel-brez-sten')}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D95D39] hover:bg-[#BF4A28] text-white text-sm font-medium transition-colors"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 min-h-[44px] w-full sm:w-auto rounded-lg bg-[#D95D39] hover:bg-[#BF4A28] text-white text-sm font-medium transition-colors"
                       >
                         <span>Podrobneje o INFRA VIVA CIRCLE</span>
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                       </button>
                       <button
                         type="button"
                         onClick={() =>
                           handleQuickInquiry(content.productsSection.items[0].title)
                         }
-                        className="text-sm font-medium text-[#526071] hover:text-[#1E293B] underline underline-offset-4 decoration-[#E6E0D6] hover:decoration-[#D95D39] transition-colors"
+                        className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center sm:justify-start text-sm font-medium text-[#526071] hover:text-[#1E293B] underline underline-offset-4 decoration-[#E6E0D6] hover:decoration-[#D95D39] transition-colors"
                       >
                         Pošlji povpraševanje
                       </button>
@@ -721,7 +721,7 @@ export default function App() {
             {/* PRODUCTS SECTION — 5 CATEGORIES / 10 PROGRAMS WITH SUBPAGES */}
             <section
               id="ponudba"
-              className="scroll-mt-36 py-16 lg:py-24 bg-[#F3EFE8]/65 border-y border-[#E6E0D6]"
+              className="scroll-mt-24 lg:scroll-mt-36 py-12 sm:py-16 lg:py-24 bg-[#F3EFE8]/65 border-y border-[#E6E0D6]"
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -779,7 +779,7 @@ export default function App() {
 
                   {/* Interactive category filter controls matching exact 5 groups */}
                   <div
-                    className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white border border-[#E6E0D6] self-start lg:self-auto"
+                    className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1 p-1 rounded-xl bg-white border border-[#E6E0D6] w-full sm:w-auto self-start lg:self-auto"
                     role="tablist"
                     aria-label="Filtriranje ponudbe"
                   >
@@ -814,7 +814,7 @@ export default function App() {
                         role="tab"
                         aria-selected={offerFilter === tab.key}
                         onClick={() => setOfferFilter(tab.key)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
+                        className={`px-2.5 sm:px-3 py-1.5 min-h-[40px] flex items-center justify-center text-center leading-tight rounded-lg text-xs font-medium transition-colors ${
                           offerFilter === tab.key
                             ? 'bg-[#D95D39] text-white'
                             : 'text-[#526071] hover:text-[#1E293B] hover:bg-[#FAF9F6]'
@@ -868,7 +868,7 @@ export default function App() {
                             />
                           </div>
 
-                          <div className="lg:w-1/2 p-7 sm:p-9 lg:p-12 flex flex-col justify-between">
+                          <div className="lg:w-1/2 p-5 sm:p-9 lg:p-12 flex flex-col justify-between">
                             <div>
                               <div className="flex items-center gap-2 text-xs text-[#526071] tabular-nums">
                                 <span className="font-semibold text-[#D95D39]">
@@ -934,19 +934,19 @@ export default function App() {
                               </ul>
                             </div>
 
-                            <div className="mt-8 pt-6 border-t border-[#E6E0D6] flex flex-wrap items-center gap-4">
+                            <div className="mt-7 sm:mt-8 pt-6 border-t border-[#E6E0D6] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                               <button
                                 type="button"
                                 onClick={() => handleOpenProductPage(product.id)}
-                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D95D39] hover:bg-[#BF4A28] text-white text-sm font-medium transition-colors"
+                                className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 min-h-[44px] w-full sm:w-auto rounded-lg bg-[#D95D39] hover:bg-[#BF4A28] text-white text-sm font-medium transition-colors"
                               >
                                 <span>{content.productsSection.ctaLabel}</span>
-                                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleQuickInquiry(product.title)}
-                                className="text-sm font-medium text-[#526071] hover:text-[#1E293B] underline underline-offset-4 decoration-[#E6E0D6] hover:decoration-[#D95D39] transition-colors"
+                                className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center sm:justify-start text-sm font-medium text-[#526071] hover:text-[#1E293B] underline underline-offset-4 decoration-[#E6E0D6] hover:decoration-[#D95D39] transition-colors"
                               >
                                 Povpraševanje
                               </button>
@@ -1002,7 +1002,7 @@ export default function App() {
                             />
                           </div>
 
-                          <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                          <div className="p-5 sm:p-8 flex-1 flex flex-col justify-between">
                             <div>
                               <div className="flex items-center gap-2 text-xs text-[#526071] tabular-nums">
                                 <span className="font-semibold text-[#D95D39]">
@@ -1068,19 +1068,19 @@ export default function App() {
                               </ul>
                             </div>
 
-                            <div className="mt-7 pt-5 border-t border-[#E6E0D6] flex flex-wrap items-center gap-4">
+                            <div className="mt-6 sm:mt-7 pt-5 border-t border-[#E6E0D6] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                               <button
                                 type="button"
                                 onClick={() => handleOpenProductPage(product.id)}
-                                className="inline-flex items-center gap-2 px-4.5 py-2.5 rounded-lg border border-[#D95D39] text-[#D95D39] hover:bg-[#D95D39] hover:text-white text-sm font-medium transition-colors"
+                                className="inline-flex items-center justify-center gap-2 px-4.5 py-3 sm:py-2.5 min-h-[44px] w-full sm:w-auto rounded-lg border border-[#D95D39] text-[#D95D39] hover:bg-[#D95D39] hover:text-white text-sm font-medium transition-colors"
                               >
                                 <span>{content.productsSection.ctaLabel}</span>
-                                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleQuickInquiry(product.title)}
-                                className="text-sm font-medium text-[#526071] hover:text-[#1E293B] underline underline-offset-4 decoration-[#E6E0D6] hover:decoration-[#D95D39] transition-colors"
+                                className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center sm:justify-start text-sm font-medium text-[#526071] hover:text-[#1E293B] underline underline-offset-4 decoration-[#E6E0D6] hover:decoration-[#D95D39] transition-colors"
                               >
                                 Povpraševanje
                               </button>
@@ -1362,7 +1362,7 @@ export default function App() {
                 size="footer-1x"
               />
             </a>
-            <span aria-hidden="true" className="text-[#E6E0D6]">
+            <span aria-hidden="true" className="hidden sm:inline text-[#E6E0D6]">
               |
             </span>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -1401,10 +1401,16 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a href={content.contact.phoneHref} className="hover:text-[#1E293B] tabular-nums">
+            <a
+              href={content.contact.phoneHref}
+              className="min-h-[40px] inline-flex items-center hover:text-[#1E293B] tabular-nums"
+            >
               {content.contact.phoneDisplay}
             </a>
-            <a href={`mailto:${content.contact.email}`} className="hover:text-[#1E293B]">
+            <a
+              href={`mailto:${content.contact.email}`}
+              className="min-h-[40px] inline-flex items-center hover:text-[#1E293B]"
+            >
               {content.contact.email}
             </a>
           </div>

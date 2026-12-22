@@ -123,7 +123,7 @@ export const HeaterComponentsSection: React.FC<HeaterComponentsSectionProps> = (
             return (
               <div
                 key={item.id}
-                className={`p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 transition-colors ${
+                className={`p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5 transition-colors ${
                   qty > 0 ? 'bg-white' : 'bg-[#FAF9F6]'
                 }`}
               >
@@ -223,10 +223,10 @@ export const HeaterComponentsSection: React.FC<HeaterComponentsSectionProps> = (
                       type="button"
                       onClick={() => setQty(item.id, -1)}
                       disabled={qty === 0}
-                      className="w-8 h-8 rounded-md inline-flex items-center justify-center text-[#1E293B] hover:bg-[#F3EFE8] disabled:opacity-35 transition-colors"
+                      className="w-10 h-10 rounded-md inline-flex items-center justify-center text-[#1E293B] hover:bg-[#F3EFE8] disabled:opacity-35 transition-colors"
                       aria-label={`Zmanjšaj količino za ${item.name}`}
                     >
-                      <Minus className="w-3.5 h-3.5" />
+                      <Minus className="w-4 h-4" />
                     </button>
                     <span className="w-8 text-center text-sm font-semibold text-[#1E293B] tabular-nums">
                       {qty}
@@ -234,10 +234,10 @@ export const HeaterComponentsSection: React.FC<HeaterComponentsSectionProps> = (
                     <button
                       type="button"
                       onClick={() => setQty(item.id, 1)}
-                      className="w-8 h-8 rounded-md inline-flex items-center justify-center text-[#1E293B] hover:bg-[#F3EFE8] transition-colors"
+                      className="w-10 h-10 rounded-md inline-flex items-center justify-center text-[#1E293B] hover:bg-[#F3EFE8] transition-colors"
                       aria-label={`Povečaj količino za ${item.name}`}
                     >
-                      <Plus className="w-3.5 h-3.5" />
+                      <Plus className="w-4 h-4" />
                     </button>
                   </div>
 
@@ -289,10 +289,10 @@ export const HeaterComponentsSection: React.FC<HeaterComponentsSectionProps> = (
             type="button"
             disabled={totalPieces === 0}
             onClick={handleOrderClick}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#D95D39] hover:bg-[#BF4A28] disabled:bg-[#D95D39]/45 disabled:cursor-not-allowed text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 min-h-[46px] rounded-lg bg-[#D95D39] hover:bg-[#BF4A28] disabled:bg-[#D95D39]/45 disabled:cursor-not-allowed text-white text-sm font-medium transition-colors text-center whitespace-normal sm:whitespace-nowrap shrink-0"
           >
             <span>Povpraševanje / naročilo izbranih grelcev</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </button>
         </div>
       </div>

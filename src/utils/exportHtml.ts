@@ -29,9 +29,9 @@ export function generateStandaloneHtml(content: SiteContent): string {
   const desktopCategoryBar = visibleCategories
     .map((cat, idx) => {
       const catItems = cat.group ? content.productsSection.items.filter((p) => p.group === cat.group) : [];
-      const alignRight = idx >= visibleCategories.length - 1 ? 'right-0' : 'left-0';
+      const alignRight = idx >= visibleCategories.length - 2 ? 'right-0' : 'left-0';
       if (cat.directProductId) {
-        return `<a href="#/ponudba/${escapeAttr(cat.directProductId)}" data-route="product" data-product-id="${escapeAttr(cat.directProductId)}" class="py-2.5 text-[11.5px] font-semibold tracking-[0.03em] text-[#1E293B] hover:text-[#D95D39] whitespace-nowrap">${escapeHtml(cat.label)}</a>`;
+        return `<a href="#/ponudba/${escapeAttr(cat.directProductId)}" data-route="product" data-product-id="${escapeAttr(cat.directProductId)}" class="py-2.5 text-[10.5px] lg:text-[11px] 2xl:text-[11.5px] font-semibold tracking-[0.025em] text-[#1E293B] hover:text-[#D95D39] whitespace-nowrap shrink-0">${escapeHtml(cat.label)}</a>`;
       }
       const itemsHtml = catItems
         .map(
@@ -40,10 +40,10 @@ export function generateStandaloneHtml(content: SiteContent): string {
         )
         .join('\n');
       return `<div class="relative group">
-        <button type="button" class="py-2.5 inline-flex items-center gap-1 text-[11.5px] font-semibold tracking-[0.03em] text-[#1E293B] hover:text-[#D95D39] whitespace-nowrap">
+        <button type="button" class="py-2.5 inline-flex items-center gap-1 text-[10.5px] lg:text-[11px] 2xl:text-[11.5px] font-semibold tracking-[0.025em] text-[#1E293B] hover:text-[#D95D39] whitespace-nowrap shrink-0">
           <span>${escapeHtml(cat.label)}</span><span aria-hidden="true">▾</span>
         </button>
-        <div class="hidden group-hover:block absolute ${alignRight} top-full pt-1 w-[360px] z-50">
+        <div class="hidden group-hover:block absolute ${alignRight} top-full pt-1 w-[310px] lg:w-[370px] max-w-[calc(100vw-2rem)] z-50">
           <div class="bg-white border border-[#E6E0D6] rounded-xl shadow-xl py-2">
             ${itemsHtml}
           </div>
@@ -55,16 +55,16 @@ export function generateStandaloneHtml(content: SiteContent): string {
   const mobileCategoryNav = visibleCategories
     .map((cat) => {
       if (cat.directProductId) {
-        return `<a href="#/ponudba/${escapeAttr(cat.directProductId)}" data-route="product" data-product-id="${escapeAttr(cat.directProductId)}" class="mobile-link block py-2 px-2 text-xs font-semibold text-[#1E293B]">${escapeHtml(cat.label)}</a>`;
+        return `<a href="#/ponudba/${escapeAttr(cat.directProductId)}" data-route="product" data-product-id="${escapeAttr(cat.directProductId)}" class="mobile-link flex items-center min-h-[44px] py-2.5 px-3 rounded-lg text-xs font-semibold tracking-[0.03em] text-[#1E293B] hover:bg-[#FAF9F6]">${escapeHtml(cat.label)}</a>`;
       }
       const catItems = cat.group ? content.productsSection.items.filter((p) => p.group === cat.group) : [];
       return `<div>
-        <div class="text-[11px] font-semibold text-[#D95D39] px-2 mb-1">${escapeHtml(cat.label)}</div>
-        <div class="pl-2 border-l border-[#E6E0D6] ml-2 space-y-0.5">
+        <div class="text-[11px] font-semibold tracking-[0.04em] text-[#D95D39] px-3 mb-1.5">${escapeHtml(cat.label)}</div>
+        <div class="pl-2 border-l border-[#E6E0D6] ml-3 space-y-0.5">
           ${catItems
             .map(
               (p) =>
-                `<a href="#/ponudba/${escapeAttr(p.id)}" data-route="product" data-product-id="${escapeAttr(p.id)}" class="mobile-link block py-1.5 px-2 text-sm text-[#526071] hover:text-[#1E293B]"><span class="text-xs font-semibold text-[#D95D39] tabular-nums mr-1.5">${escapeHtml(p.index)}.</span>${escapeHtml(p.navLabel)}</a>`
+                `<a href="#/ponudba/${escapeAttr(p.id)}" data-route="product" data-product-id="${escapeAttr(p.id)}" class="mobile-link flex items-center min-h-[44px] py-2.5 px-3 rounded-lg text-sm text-[#526071] hover:text-[#1E293B] hover:bg-[#FAF9F6]"><span class="text-xs font-semibold text-[#D95D39] tabular-nums mr-2 shrink-0">${escapeHtml(p.index)}.</span><span class="leading-snug">${escapeHtml(p.navLabel)}</span></a>`
             )
             .join('\n')}
         </div>
@@ -89,8 +89,8 @@ export function generateStandaloneHtml(content: SiteContent): string {
       const isExt = /^https?:\/\//i.test(l.target);
       const section = !isExt && !l.target.startsWith('#/ponudba/') ? l.target.replace(/^#\/?/, '') : '';
       return isExt
-        ? `<a href="${escapeAttr(l.target)}" target="_blank" rel="noopener noreferrer" class="mobile-link text-sm font-medium text-[#1E293B]">${escapeHtml(l.label)}</a>`
-        : `<a href="${escapeAttr(l.target)}" data-route="home" ${section ? `data-section="${escapeAttr(section)}"` : ''} class="mobile-link text-sm font-medium text-[#1E293B]">${escapeHtml(l.label)}</a>`;
+        ? `<a href="${escapeAttr(l.target)}" target="_blank" rel="noopener noreferrer" class="mobile-link flex items-center min-h-[44px] py-2.5 px-2 rounded-lg text-sm font-medium text-[#1E293B] hover:bg-[#FAF9F6]">${escapeHtml(l.label)}</a>`
+        : `<a href="${escapeAttr(l.target)}" data-route="home" ${section ? `data-section="${escapeAttr(section)}"` : ''} class="mobile-link flex items-center min-h-[44px] py-2.5 px-2 rounded-lg text-sm font-medium text-[#1E293B] hover:bg-[#FAF9F6]">${escapeHtml(l.label)}</a>`;
     })
     .join('\n');
 
@@ -237,9 +237,9 @@ export function generateStandaloneHtml(content: SiteContent): string {
             <h1 class="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.1] tracking-tight text-[#1E293B]" data-edit>${escapeHtml(p.title)}</h1>
             <p class="mt-3 text-lg font-medium text-[#1E293B]/80" data-edit>${escapeHtml(p.subtitle)}</p>
             <p class="mt-5 text-[15.5px] leading-relaxed text-[#526071]" data-edit>${escapeHtml(p.longDescription)}</p>
-            <div class="mt-8 flex flex-wrap gap-3.5">
-              <button type="button" data-select-product="${escapeAttr(p.title)}" class="inquiry-trigger inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#D95D39] text-white text-sm font-medium hover:bg-[#BF4A28]">Povpraševanje za ta program →</button>
-              <a href="${escapeAttr(content.contact.phoneHref)}" class="inline-flex items-center px-5 py-3 rounded-lg border border-[#E6E0D6] bg-white text-sm font-medium tabular-nums">${escapeHtml(content.contact.phoneDisplay)}</a>
+            <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-3.5">
+              <button type="button" data-select-product="${escapeAttr(p.title)}" class="inquiry-trigger w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-lg bg-[#D95D39] text-white text-sm font-medium hover:bg-[#BF4A28]">Povpraševanje za ta program →</button>
+              <a href="${escapeAttr(content.contact.phoneHref)}" class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 min-h-[46px] rounded-lg border border-[#E6E0D6] bg-white text-sm font-medium tabular-nums">${escapeHtml(content.contact.phoneDisplay)}</a>
             </div>
           </div>
         </div>
@@ -286,7 +286,7 @@ export function generateStandaloneHtml(content: SiteContent): string {
 <html lang="sl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>${escapeHtml(content.seo.title)}</title>
   <meta name="description" content="${escapeAttr(content.seo.description)}" />
   <meta property="og:type" content="website" />
@@ -298,7 +298,9 @@ export function generateStandaloneHtml(content: SiteContent): string {
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    html { scroll-behavior: smooth; font-family: 'DM Sans', sans-serif; background: #FAF9F6; color: #1E293B; }
+    html { scroll-behavior: smooth; font-family: 'DM Sans', sans-serif; background: #FAF9F6; color: #1E293B; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+    body { overflow-x: clip; min-height: 100dvh; }
+    button, a { -webkit-tap-highlight-color: transparent; }
     .font-display { font-family: 'Fraunces', Georgia, serif; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .card-lift { transition: transform 240ms cubic-bezier(.16,1,.3,1), box-shadow 240ms ease, border-color 240ms ease; }
@@ -308,7 +310,7 @@ export function generateStandaloneHtml(content: SiteContent): string {
   </style>
 </head>
 <body class="bg-[#FAF9F6] text-[#1E293B] antialiased">
-  <div id="admin-bar" class="hidden sticky top-0 z-50 bg-[#1E293B] text-white px-4 py-2.5 text-sm">
+  <div id="admin-bar" class="hidden relative lg:sticky lg:top-0 z-50 bg-[#1E293B] text-white px-3 sm:px-4 py-2.5 text-sm">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="font-medium">Admin način aktiven</div>
       <div class="flex flex-wrap items-center gap-2">
@@ -322,29 +324,29 @@ export function generateStandaloneHtml(content: SiteContent): string {
   </div>
 
   <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur border-b border-[#E6E0D6]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[78px] sm:min-h-[92px] py-2 flex items-center justify-between gap-6">
+    <div class="max-w-7xl mx-auto px-3 min-[390px]:px-4 sm:px-6 lg:px-8 min-h-[68px] sm:min-h-[84px] lg:min-h-[92px] py-2 flex items-center justify-between gap-2 min-[390px]:gap-3 sm:gap-4 lg:gap-8">
       <a href="#/" data-route="home" class="inline-flex items-center whitespace-nowrap shrink-0" title="${escapeAttr(content.brand.name)}">
-        ${renderLogoHtml(content.brand.logoImage, content.brand.name, 'h-12 sm:h-[68px] lg:h-[76px] w-auto max-w-[180px] sm:max-w-[260px] object-contain')}
+        ${renderLogoHtml(content.brand.logoImage, content.brand.name, 'h-10 min-[390px]:h-11 sm:h-[60px] md:h-[58px] lg:h-[72px] xl:h-[76px] w-auto max-w-[138px] min-[390px]:max-w-[162px] sm:max-w-[230px] md:max-w-[200px] lg:max-w-[260px] xl:max-w-[290px] object-contain')}
       </a>
-      <div class="flex items-center gap-6 shrink-0">
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#526071]">
+      <div class="flex items-center gap-3 md:gap-4 lg:gap-7 shrink-0">
+        <nav class="hidden md:flex items-center gap-4 lg:gap-7 text-[13px] lg:text-sm font-medium text-[#526071]">
           ${desktopTopLinks}
         </nav>
-        <div class="flex items-center gap-3 shrink-0">
-          <a href="${escapeAttr(content.brand.quickPhoneHref)}" class="inline-flex items-center px-4 py-2 rounded-lg bg-[#D95D39] text-white text-sm font-medium hover:bg-[#BF4A28] transition-colors whitespace-nowrap tabular-nums">${escapeHtml(content.brand.quickPhoneLabel)}</a>
-          <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg border border-[#E6E0D6] text-[#1E293B]" aria-label="Odpri meni">☰</button>
+        <div class="flex items-center gap-1.5 min-[390px]:gap-2 shrink-0">
+          <a href="${escapeAttr(content.brand.quickPhoneHref)}" class="inline-flex items-center px-2.5 min-[390px]:px-3.5 py-2 sm:px-4.5 sm:py-2.5 min-h-[40px] sm:min-h-[42px] rounded-lg bg-[#D95D39] text-white text-xs sm:text-sm font-medium hover:bg-[#BF4A28] transition-colors whitespace-nowrap tabular-nums">${escapeHtml(content.brand.quickPhoneLabel)}</a>
+          <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#E6E0D6] bg-white text-[#1E293B] shrink-0" aria-label="Odpri meni">☰</button>
         </div>
       </div>
     </div>
     <nav class="hidden md:block border-t border-[#E6E0D6]/85 bg-[#F3EFE8]/60" aria-label="Ponudba po kategorijah">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap xl:flex-nowrap items-center justify-center xl:justify-between gap-x-5 lg:gap-x-6 gap-y-0.5 py-1 min-h-[46px]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap xl:flex-nowrap items-center justify-center xl:justify-between gap-x-4 2xl:gap-x-6 gap-y-0.5 py-1 min-h-[46px]">
         ${desktopCategoryBar}
       </div>
     </nav>
-    <div id="mobile-menu" class="hidden md:hidden border-t border-[#E6E0D6] bg-white px-4 py-4 space-y-4">
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#E6E0D6] bg-white max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain shadow-lg px-4 py-5 pb-8 space-y-5">
       ${mobileCategoryNav}
-      <div class="pt-3 border-t border-[#E6E0D6] flex flex-col gap-2 px-2">
-        <a href="#/" data-route="home" class="mobile-link text-sm font-medium text-[#1E293B]">Domov</a>
+      <div class="pt-4 border-t border-[#E6E0D6] flex flex-col gap-1 px-1">
+        <a href="#/" data-route="home" class="mobile-link flex items-center min-h-[44px] py-2.5 px-2 rounded-lg text-sm font-medium text-[#1E293B] hover:bg-[#FAF9F6]">Domov</a>
         ${mobileTopLinks}
       </div>
     </div>
@@ -352,18 +354,18 @@ export function generateStandaloneHtml(content: SiteContent): string {
 
   <main id="vrh">
     <div id="home-view">
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-16 lg:pb-20">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-12 sm:pt-10 sm:pb-14 lg:pt-16 lg:pb-20">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <div class="lg:col-span-6 flex flex-col justify-center">
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-[56px] leading-[1.08] tracking-tight text-[#1E293B]" data-edit>${escapeHtml(content.hero.headline)}</h1>
-            <p class="mt-5 font-display text-xl sm:text-2xl leading-snug text-[#D95D39] max-w-xl" data-edit>${escapeHtml(content.hero.subheadline)}</p>
-            <div class="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#ponudba" class="inline-flex items-center px-6 py-3 rounded-lg bg-[#D95D39] text-white text-sm font-medium hover:bg-[#BF4A28] transition-colors">${escapeHtml(content.hero.primaryCta)}</a>
-              <a href="#kontakt" class="inline-flex items-center px-5 py-3 rounded-lg border border-[#E6E0D6] bg-white text-[#1E293B] text-sm font-medium hover:border-[#1E293B]/40 transition-colors">${escapeHtml(content.hero.secondaryCta)}</a>
+            <h1 class="font-display text-[clamp(1.85rem,4.1vw,3.5rem)] leading-[1.08] tracking-tight text-[#1E293B]" data-edit>${escapeHtml(content.hero.headline)}</h1>
+            <p class="mt-4 sm:mt-5 font-display text-lg sm:text-2xl leading-snug text-[#D95D39] max-w-xl" data-edit>${escapeHtml(content.hero.subheadline)}</p>
+            <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
+              <a href="#ponudba" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 min-h-[46px] rounded-lg bg-[#D95D39] text-white text-sm font-medium hover:bg-[#BF4A28] transition-colors">${escapeHtml(content.hero.primaryCta)}</a>
+              <a href="#kontakt" class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 min-h-[46px] rounded-lg border border-[#E6E0D6] bg-white text-[#1E293B] text-sm font-medium hover:border-[#1E293B]/40 transition-colors">${escapeHtml(content.hero.secondaryCta)}</a>
             </div>
           </div>
           <div class="lg:col-span-6">
-            <div class="h-full min-h-[280px] aspect-[16/10] lg:aspect-auto rounded-2xl overflow-hidden bg-[#F3EFE8] border border-[#E6E0D6]" data-image-slot="hero">
+            <div class="h-full min-h-[220px] sm:min-h-[280px] aspect-[16/10] lg:aspect-auto rounded-2xl overflow-hidden bg-[#F3EFE8] border border-[#E6E0D6]" data-image-slot="hero">
               <img src="${escapeAttr(content.hero.image)}" alt="${escapeAttr(content.hero.imageAlt)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
             </div>
           </div>
@@ -488,12 +490,12 @@ export function generateStandaloneHtml(content: SiteContent): string {
         <a href="#/" data-route="home" class="inline-flex items-center shrink-0" title="${escapeAttr(content.brand.name)}">
           ${renderLogoHtml(content.brand.logoImage, content.brand.name, 'h-11 sm:h-12 w-auto max-w-[200px] object-contain')}
         </a>
-        <span aria-hidden="true" class="text-[#E6E0D6]">|</span>
+        <span aria-hidden="true" class="hidden sm:inline text-[#E6E0D6]">|</span>
         <div>© ${new Date().getFullYear()} <span id="footer-admin-trigger" class="select-none">${escapeHtml(content.contact.company)}</span> · ${escapeHtml(content.contact.address)} · <span class="text-[#D95D39] font-medium" data-edit>${escapeHtml(content.brand.motto)}</span> · ${escapeHtml(content.contact.footerNote)}</div>
       </div>
-      <div class="flex items-center gap-4">
-        <a href="${escapeAttr(content.contact.phoneHref)}" class="hover:text-[#1E293B] tabular-nums">${escapeHtml(content.contact.phoneDisplay)}</a>
-        <a data-email-link href="mailto:${escapeAttr(content.contact.email)}" class="hover:text-[#1E293B]">${escapeHtml(content.contact.email)}</a>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <a href="${escapeAttr(content.contact.phoneHref)}" class="min-h-[40px] inline-flex items-center hover:text-[#1E293B] tabular-nums">${escapeHtml(content.contact.phoneDisplay)}</a>
+        <a data-email-link href="mailto:${escapeAttr(content.contact.email)}" class="min-h-[40px] inline-flex items-center hover:text-[#1E293B]">${escapeHtml(content.contact.email)}</a>
       </div>
     </div>
   </footer>

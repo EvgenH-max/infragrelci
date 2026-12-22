@@ -11,9 +11,9 @@ interface BrandMarkProps {
 
 const SIZE_CLASSES: Record<BrandMarkSize, { img: string; svg: string; text: string }> = {
   'header-2x': {
-    img: 'h-12 sm:h-[68px] lg:h-[76px] w-auto max-w-[180px] sm:max-w-[260px] lg:max-w-[290px] object-contain',
-    svg: 'w-12 h-12 shrink-0',
-    text: 'font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#1E293B]',
+    img: 'h-10 min-[390px]:h-11 sm:h-[60px] md:h-[58px] lg:h-[72px] xl:h-[76px] w-auto max-w-[138px] min-[390px]:max-w-[162px] sm:max-w-[230px] md:max-w-[200px] lg:max-w-[260px] xl:max-w-[290px] object-contain',
+    svg: 'w-9 h-9 sm:w-12 sm:h-12 shrink-0',
+    text: 'font-display text-lg min-[390px]:text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-[#1E293B]',
   },
   'footer-1x': {
     img: 'h-11 sm:h-12 w-auto max-w-[200px] object-contain',

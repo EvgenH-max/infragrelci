@@ -100,8 +100,8 @@ export const ProductSubpage: React.FC<ProductSubpageProps> = ({
       </section>
 
       {/* Main Product Hero */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-stretch">
           <div className="lg:col-span-6 flex">
             <div className="w-full rounded-2xl overflow-hidden border border-[#E6E0D6] bg-white shadow-[0_14px_38px_-18px_rgba(30,41,59,0.12)] group">
               <ProductMedia
@@ -152,21 +152,21 @@ export const ProductSubpage: React.FC<ProductSubpageProps> = ({
               className="mt-5 text-[15.5px] leading-relaxed text-[#526071]"
             />
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
               <button
                 type="button"
                 onClick={scrollToForm}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#D95D39] hover:bg-[#BF4A28] text-white text-sm font-medium transition-colors whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-lg bg-[#D95D39] hover:bg-[#BF4A28] text-white text-sm font-medium transition-colors text-center whitespace-normal sm:whitespace-nowrap"
               >
                 <span>Povpraševanje za ta program</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
 
               <a
                 href={contact.phoneHref}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#E6E0D6] bg-white hover:border-[#1E293B]/40 text-[#1E293B] text-sm font-medium transition-colors whitespace-nowrap tabular-nums"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-lg border border-[#E6E0D6] bg-white hover:border-[#1E293B]/40 text-[#1E293B] text-sm font-medium transition-colors whitespace-nowrap tabular-nums"
               >
-                <Phone className="w-4 h-4 text-[#D95D39]" aria-hidden="true" />
+                <Phone className="w-4 h-4 text-[#D95D39] shrink-0" aria-hidden="true" />
                 <span>{contact.phoneDisplay}</span>
               </a>
             </div>
@@ -177,7 +177,7 @@ export const ProductSubpage: React.FC<ProductSubpageProps> = ({
       {/* Details Grid: Advantages, Ideal For, Specs */}
       <section className="py-12 lg:py-16 bg-[#F3EFE8]/60 border-y border-[#E6E0D6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8">
-          <Reveal className="lg:col-span-4 bg-white border border-[#E6E0D6] rounded-2xl p-6 sm:p-7">
+          <Reveal className="lg:col-span-4 bg-white border border-[#E6E0D6] rounded-2xl p-5 sm:p-7">
             <h2 className="font-display text-xl text-[#1E293B]">Ključne prednosti</h2>
             <ul className="mt-4 space-y-3">
               {product.highlights.map((highlight, idx) => (
@@ -198,7 +198,7 @@ export const ProductSubpage: React.FC<ProductSubpageProps> = ({
             </ul>
           </Reveal>
 
-          <Reveal delayMs={60} className="lg:col-span-4 bg-white border border-[#E6E0D6] rounded-2xl p-6 sm:p-7">
+          <Reveal delayMs={60} className="lg:col-span-4 bg-white border border-[#E6E0D6] rounded-2xl p-5 sm:p-7">
             <h2 className="font-display text-xl text-[#1E293B]">Komu je namenjeno</h2>
             <ul className="mt-4 space-y-3">
               {product.idealFor.map((item, idx) => (
@@ -219,7 +219,7 @@ export const ProductSubpage: React.FC<ProductSubpageProps> = ({
             </ul>
           </Reveal>
 
-          <Reveal delayMs={120} className="lg:col-span-4 bg-white border border-[#E6E0D6] rounded-2xl p-6 sm:p-7">
+          <Reveal delayMs={120} className="lg:col-span-4 bg-white border border-[#E6E0D6] rounded-2xl p-5 sm:p-7">
             <h2 className="font-display text-xl text-[#1E293B]">Značilnosti izvedbe</h2>
             <dl className="mt-4 divide-y divide-[#E6E0D6]">
               {product.specs.map((spec, idx) => (

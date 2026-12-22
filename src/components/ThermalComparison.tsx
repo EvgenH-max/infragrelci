@@ -27,7 +27,7 @@ export const ThermalComparison: React.FC = () => {
   return (
     <div
       ref={ref}
-      className="mt-14 rounded-2xl bg-white border border-[#E6E0D6] p-6 sm:p-8 lg:p-10"
+      className="mt-12 sm:mt-14 rounded-2xl bg-white border border-[#E6E0D6] p-5 sm:p-8 lg:p-10"
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E6E0D6]">
         <div>
@@ -70,11 +70,11 @@ export const ThermalComparison: React.FC = () => {
               aria-hidden="true"
             />
           </div>
-          <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-xs text-[#526071]">
+          <div className="mt-2 flex flex-wrap gap-x-3 sm:gap-x-6 gap-y-1 text-xs text-[#526071]">
             <span>Svež zrak v prostoru</span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
             <span>Mirnejši srčni utrip</span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
             <span>Primerno za redno domačo uporabo</span>
           </div>
         </div>
@@ -105,11 +105,11 @@ export const ThermalComparison: React.FC = () => {
               aria-hidden="true"
             />
           </div>
-          <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-xs text-[#526071]">
+          <div className="mt-2 flex flex-wrap gap-x-3 sm:gap-x-6 gap-y-1 text-xs text-[#526071]">
             <span>Zaprta vroča kabina</span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
             <span>Močno obremenjuje srce in ožilje</span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
             <span>Pogosto neprimerno za občutljivejše uporabnike</span>
           </div>
         </div>
