@@ -104,6 +104,45 @@ export function generateStandaloneHtml(content: SiteContent): string {
     )
     .join('\n');
 
+  const heroSlides = [
+    ...(content.hero.image
+      ? [
+          {
+            image: content.hero.image,
+            alt: content.hero.imageAlt,
+            label: 'Infra Viva',
+            title: content.hero.headline,
+            subtitle: content.hero.subheadline,
+            href: '#ponudba',
+          },
+        ]
+      : []),
+    ...content.productsSection.items
+      .filter((p) => Boolean(p.image))
+      .map((p) => ({
+        image: p.image,
+        alt: p.imageAlt,
+        label: p.category.split('·')[0].trim(),
+        title: p.shortTitle,
+        subtitle: p.subtitle,
+        href: `#/ponudba/${p.id}`,
+      })),
+  ];
+
+  const heroSlidesHtml = heroSlides
+    .map(
+      (s, i) =>
+        `<img src="${escapeAttr(s.image)}" alt="${escapeAttr(s.alt)}" referrerpolicy="no-referrer" data-slide-img="${i}" data-label="${escapeAttr(s.label)}" data-title="${escapeAttr(s.title)}" data-subtitle="${escapeAttr(s.subtitle)}" data-href="${escapeAttr(s.href)}" class="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out ${i === 0 ? 'opacity-100 scale-100 z-[1]' : 'opacity-0 scale-[1.03] z-0 pointer-events-none'}" />`
+    )
+    .join('\n');
+
+  const heroSegmentsHtml = heroSlides
+    .map(
+      (s, i) =>
+        `<button type="button" data-slide-dot="${i}" aria-label="Prikaži sliko: ${escapeAttr(s.title)}" class="py-1.5 flex-1"><span class="block h-[3px] w-full rounded-full transition-colors ${i === 0 ? 'bg-[#D95D39]' : 'bg-white/40'}"></span></button>`
+    )
+    .join('\n');
+
   const renderProductCard = (p: ProductItem, idx: number) => {
     const isFeatured = Boolean(p.featured);
     const highlights = p.highlights
@@ -365,8 +404,17 @@ export function generateStandaloneHtml(content: SiteContent): string {
             </div>
           </div>
           <div class="lg:col-span-6 min-w-0">
-            <div class="w-full min-h-[220px] sm:min-h-[280px] aspect-[16/10] lg:aspect-auto lg:h-full rounded-2xl overflow-hidden bg-[#F3EFE8] border border-[#E6E0D6]" data-image-slot="hero">
-              <img src="${escapeAttr(content.hero.image)}" alt="${escapeAttr(content.hero.imageAlt)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+            <div id="hero-slideshow" class="relative w-full min-h-[260px] sm:min-h-[320px] aspect-[16/10] lg:aspect-auto lg:h-full rounded-2xl overflow-hidden bg-[#F3EFE8] border border-[#E6E0D6] select-none" data-image-slot="hero">
+              ${heroSlidesHtml}
+              <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#1E293B]/85 via-[#1E293B]/35 to-transparent z-[2]"></div>
+              <div class="absolute inset-x-0 bottom-0 z-[4] p-3.5 sm:p-5">
+                <a id="slide-link" href="${escapeAttr(heroSlides[0]?.href ?? '#ponudba')}" class="block w-full text-left group">
+                  <div id="slide-label" class="text-[11px] font-medium tracking-wide text-[#F7C5B4] truncate">${escapeHtml(heroSlides[0]?.label ?? '')}</div>
+                  <div id="slide-title" class="mt-0.5 font-display text-lg sm:text-xl leading-tight text-white truncate group-hover:underline underline-offset-4 decoration-[#D95D39]">${escapeHtml(heroSlides[0]?.title ?? '')}</div>
+                  <p id="slide-subtitle" class="hidden sm:block mt-1 text-xs text-white/85 truncate max-w-xl">${escapeHtml(heroSlides[0]?.subtitle ?? '')}</p>
+                </a>
+                <div class="mt-3 flex items-center gap-1.5">${heroSegmentsHtml}</div>
+              </div>
             </div>
           </div>
         </div>
@@ -702,6 +750,44 @@ export function generateStandaloneHtml(content: SiteContent): string {
         a.click();
         URL.revokeObjectURL(a.href);
       });
+      const slideImgs = Array.from(document.querySelectorAll('[data-slide-img]'));
+      const slideDots = Array.from(document.querySelectorAll('[data-slide-dot]'));
+      if (slideImgs.length > 1) {
+        let idx = 0;
+        const setSlide = (nextIdx) => {
+          idx = (nextIdx + slideImgs.length) % slideImgs.length;
+          slideImgs.forEach((img, i) => {
+            img.classList.toggle('opacity-100', i === idx);
+            img.classList.toggle('scale-100', i === idx);
+            img.classList.toggle('z-[1]', i === idx);
+            img.classList.toggle('opacity-0', i !== idx);
+            img.classList.toggle('scale-[1.03]', i !== idx);
+            img.classList.toggle('z-0', i !== idx);
+            img.classList.toggle('pointer-events-none', i !== idx);
+          });
+          slideDots.forEach((dot, i) => {
+            const bar = dot.querySelector('span');
+            if (bar) {
+              bar.classList.toggle('bg-[#D95D39]', i === idx);
+              bar.classList.toggle('bg-white/40', i !== idx);
+            }
+          });
+          const active = slideImgs[idx];
+          const link = document.getElementById('slide-link');
+          const lbl = document.getElementById('slide-label');
+          const ttl = document.getElementById('slide-title');
+          const sub = document.getElementById('slide-subtitle');
+          if (link) link.setAttribute('href', active.getAttribute('data-href') || '#ponudba');
+          if (lbl) lbl.textContent = active.getAttribute('data-label') || '';
+          if (ttl) ttl.textContent = active.getAttribute('data-title') || '';
+          if (sub) sub.textContent = active.getAttribute('data-subtitle') || '';
+        };
+        slideDots.forEach((dot, i) => dot.addEventListener('click', () => setSlide(i)));
+        let timer = setInterval(() => setSlide(idx + 1), 4800);
+        const box = document.getElementById('hero-slideshow');
+        box?.addEventListener('mouseenter', () => { clearInterval(timer); });
+        box?.addEventListener('mouseleave', () => { timer = setInterval(() => setSlide(idx + 1), 4800); });
+      }
     })();
   </script>
 </body>
