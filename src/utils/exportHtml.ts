@@ -355,17 +355,17 @@ export function generateStandaloneHtml(content: SiteContent): string {
   <main id="vrh">
     <div id="home-view">
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-12 sm:pt-10 sm:pb-14 lg:pt-16 lg:pb-20">
-        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          <div class="lg:col-span-6 flex flex-col justify-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          <div class="lg:col-span-6 min-w-0 flex flex-col justify-center">
             <h1 class="font-display text-[clamp(1.85rem,4.1vw,3.5rem)] leading-[1.08] tracking-tight text-[#1E293B]" data-edit>${escapeHtml(content.hero.headline)}</h1>
             <p class="mt-4 sm:mt-5 font-display text-lg sm:text-2xl leading-snug text-[#D95D39] max-w-xl" data-edit>${escapeHtml(content.hero.subheadline)}</p>
             <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
-              <a href="#ponudba" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 min-h-[46px] rounded-lg bg-[#D95D39] text-white text-sm font-medium hover:bg-[#BF4A28] transition-colors">${escapeHtml(content.hero.primaryCta)}</a>
+              <a href="#ponudba" class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 min-h-[46px] rounded-lg bg-[#D95D39] text-white text-sm font-medium hover:bg-[#BF4A28] transition-colors">${escapeHtml(content.hero.primaryCta)}</a>
               <a href="#kontakt" class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 min-h-[46px] rounded-lg border border-[#E6E0D6] bg-white text-[#1E293B] text-sm font-medium hover:border-[#1E293B]/40 transition-colors">${escapeHtml(content.hero.secondaryCta)}</a>
             </div>
           </div>
-          <div class="lg:col-span-6">
-            <div class="h-full min-h-[220px] sm:min-h-[280px] aspect-[16/10] lg:aspect-auto rounded-2xl overflow-hidden bg-[#F3EFE8] border border-[#E6E0D6]" data-image-slot="hero">
+          <div class="lg:col-span-6 min-w-0">
+            <div class="w-full min-h-[220px] sm:min-h-[280px] aspect-[16/10] lg:aspect-auto lg:h-full rounded-2xl overflow-hidden bg-[#F3EFE8] border border-[#E6E0D6]" data-image-slot="hero">
               <img src="${escapeAttr(content.hero.image)}" alt="${escapeAttr(content.hero.imageAlt)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
             </div>
           </div>
@@ -373,12 +373,12 @@ export function generateStandaloneHtml(content: SiteContent): string {
         <div class="mt-12 pt-8 border-t border-[#E6E0D6] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">${principleCards}</div>
       </section>
 
-      <section id="circle" class="scroll-mt-24 py-16 lg:py-24 bg-white border-t border-[#E6E0D6]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div class="lg:col-span-7 space-y-6">
+      <section id="circle" class="scroll-mt-24 py-12 sm:py-16 lg:py-24 bg-white border-t border-[#E6E0D6]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+          <div class="lg:col-span-7 min-w-0 space-y-6">
             <div>
-              <div class="flex items-center gap-3">${sectionLogo}<span aria-hidden="true" class="text-[#E6E0D6]">|</span><div class="text-xs text-[#D95D39] font-medium" data-edit>${escapeHtml(content.circleSection.kicker)}</div></div>
-              <h2 class="mt-3 font-display text-3xl sm:text-4xl text-[#1E293B] tracking-tight" data-edit>${escapeHtml(content.circleSection.heading)}</h2>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">${sectionLogo}<span aria-hidden="true" class="hidden sm:inline text-[#E6E0D6]">|</span><div class="text-xs text-[#D95D39] font-medium" data-edit>${escapeHtml(content.circleSection.kicker)}</div></div>
+              <h2 class="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl text-[#1E293B] tracking-tight" data-edit>${escapeHtml(content.circleSection.heading)}</h2>
             </div>
             <div class="space-y-4 text-[15.5px] leading-relaxed text-[#526071] max-w-2xl">
               <p data-edit>${escapeHtml(content.circleSection.paragraph1)}</p>
@@ -396,11 +396,11 @@ export function generateStandaloneHtml(content: SiteContent): string {
               </ul>
             </div>
           </div>
-          <div class="lg:col-span-5 space-y-6">
-            <div class="rounded-2xl overflow-hidden border border-[#E6E0D6] bg-[#F3EFE8] aspect-[4/3]">
+          <div class="lg:col-span-5 min-w-0 space-y-6">
+            <div class="w-full rounded-2xl overflow-hidden border border-[#E6E0D6] bg-[#F3EFE8] aspect-[4/3]">
               <img src="${escapeAttr(content.productsSection.items[0].image)}" alt="${escapeAttr(content.productsSection.items[0].imageAlt)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
             </div>
-            <div class="rounded-2xl bg-[#FAF9F6] border border-[#E6E0D6] p-6 sm:p-7">
+            <div class="w-full rounded-2xl bg-[#FAF9F6] border border-[#E6E0D6] p-5 sm:p-7">
               <h3 class="font-display text-xl text-[#1E293B]" data-edit>${escapeHtml(content.circleSection.whereTitle)}</h3>
               <p class="mt-2.5 text-[15px] leading-relaxed text-[#526071]" data-edit>${escapeHtml(content.circleSection.whereBody)}</p>
             </div>

@@ -380,8 +380,8 @@ export default function App() {
           <div className="animate-page-enter">
             {/* HERO SECTION */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-12 sm:pt-10 sm:pb-14 lg:pt-14 lg:pb-20">
-              <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-                <div className="lg:col-span-6 flex flex-col justify-center">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+                <div className="lg:col-span-6 min-w-0 flex flex-col justify-center">
                   <EditableText
                     as="h1"
                     value={content.hero.headline}
@@ -401,11 +401,11 @@ export default function App() {
                   <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
                     <a
                       href="#ponudba"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] w-full sm:w-auto rounded-lg bg-[#D95D39] hover:bg-[#BF4A28] text-white text-sm font-medium transition-colors whitespace-nowrap group"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] w-full sm:w-auto rounded-lg bg-[#D95D39] hover:bg-[#BF4A28] text-white text-sm font-medium transition-colors whitespace-nowrap group"
                     >
                       <span>{content.hero.primaryCta}</span>
                       <ArrowRight
-                        className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                        className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </a>
@@ -418,8 +418,8 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-6">
-                  <div className="relative h-full min-h-[220px] sm:min-h-[280px] aspect-[16/10] lg:aspect-auto rounded-2xl overflow-hidden bg-[#EFE9DF] border border-[#E6E0D6] shadow-[0_20px_50px_-24px_rgba(30,41,59,0.2)] group">
+                <div className="lg:col-span-6 min-w-0">
+                  <div className="relative w-full min-h-[220px] sm:min-h-[280px] aspect-[16/10] lg:aspect-auto lg:h-full rounded-2xl overflow-hidden bg-[#EFE9DF] border border-[#E6E0D6] shadow-[0_20px_50px_-24px_rgba(30,41,59,0.2)] group">
                     {content.hero.image ? (
                       <img
                         src={content.hero.image}
@@ -525,16 +525,16 @@ export default function App() {
               className="scroll-mt-24 lg:scroll-mt-36 py-12 sm:py-16 lg:py-24 bg-white border-t border-[#E6E0D6]"
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <Reveal className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-                  <div className="lg:col-span-7 space-y-6">
+                <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+                  <div className="lg:col-span-7 min-w-0 space-y-6">
                     <div>
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                         <BrandMark
                           src={content.brand.logoImage}
                           brandName={content.brand.name}
                           size="section-sm"
                         />
-                        <span aria-hidden="true" className="text-[#E6E0D6]">
+                        <span aria-hidden="true" className="hidden sm:inline text-[#E6E0D6]">
                           |
                         </span>
                         <EditableText
@@ -655,11 +655,11 @@ export default function App() {
                       </ul>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 pt-2">
                       <button
                         type="button"
                         onClick={() => handleOpenProductPage('circel-brez-sten')}
-                        className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 min-h-[44px] w-full sm:w-auto rounded-lg bg-[#D95D39] hover:bg-[#BF4A28] text-white text-sm font-medium transition-colors"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] w-full sm:w-auto rounded-lg bg-[#D95D39] hover:bg-[#BF4A28] text-white text-sm font-medium transition-colors text-center leading-snug"
                       >
                         <span>Podrobneje o INFRA VIVA CIRCLE</span>
                         <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -669,15 +669,15 @@ export default function App() {
                         onClick={() =>
                           handleQuickInquiry(content.productsSection.items[0].title)
                         }
-                        className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center sm:justify-start text-sm font-medium text-[#526071] hover:text-[#1E293B] underline underline-offset-4 decoration-[#E6E0D6] hover:decoration-[#D95D39] transition-colors"
+                        className="inline-flex items-center justify-center px-5 py-3 min-h-[46px] w-full sm:w-auto rounded-lg border border-[#E6E0D6] bg-white hover:border-[#1E293B]/35 text-[#1E293B] text-sm font-medium transition-colors whitespace-nowrap"
                       >
                         Pošlji povpraševanje
                       </button>
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5 space-y-6">
-                    <div className="rounded-2xl overflow-hidden border border-[#E6E0D6] bg-[#F3EFE8] aspect-[4/3] shadow-[0_18px_44px_-22px_rgba(30,41,59,0.18)]">
+                  <div className="lg:col-span-5 min-w-0 space-y-6">
+                    <div className="w-full rounded-2xl overflow-hidden border border-[#E6E0D6] bg-[#F3EFE8] aspect-[4/3] shadow-[0_18px_44px_-22px_rgba(30,41,59,0.18)]">
                       <img
                         src={content.productsSection.items[0].image}
                         alt={content.productsSection.items[0].imageAlt}
@@ -686,7 +686,7 @@ export default function App() {
                       />
                     </div>
 
-                    <div className="rounded-2xl bg-[#FAF9F6] border border-[#E6E0D6] p-6 sm:p-7">
+                    <div className="w-full rounded-2xl bg-[#FAF9F6] border border-[#E6E0D6] p-5 sm:p-7">
                       <EditableText
                         as="h3"
                         value={content.circleSection.whereTitle}
@@ -727,13 +727,13 @@ export default function App() {
                 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                   <div className="max-w-2xl">
                     {/* Single brand logo signature in Offer section */}
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                       <BrandMark
                         src={content.brand.logoImage}
                         brandName={content.brand.name}
                         size="section-sm"
                       />
-                      <span aria-hidden="true" className="text-[#E6E0D6]">
+                      <span aria-hidden="true" className="hidden sm:inline text-[#E6E0D6]">
                         |
                       </span>
                       <EditableText
@@ -934,7 +934,7 @@ export default function App() {
                               </ul>
                             </div>
 
-                            <div className="mt-7 sm:mt-8 pt-6 border-t border-[#E6E0D6] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+                            <div className="mt-7 sm:mt-8 pt-6 border-t border-[#E6E0D6] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
                               <button
                                 type="button"
                                 onClick={() => handleOpenProductPage(product.id)}
@@ -946,7 +946,7 @@ export default function App() {
                               <button
                                 type="button"
                                 onClick={() => handleQuickInquiry(product.title)}
-                                className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center sm:justify-start text-sm font-medium text-[#526071] hover:text-[#1E293B] underline underline-offset-4 decoration-[#E6E0D6] hover:decoration-[#D95D39] transition-colors"
+                                className="inline-flex items-center justify-center px-5 py-3 sm:py-2.5 min-h-[44px] w-full sm:w-auto rounded-lg border border-[#E6E0D6] bg-white hover:border-[#1E293B]/35 text-[#1E293B] text-sm font-medium transition-colors whitespace-nowrap"
                               >
                                 Povpraševanje
                               </button>
@@ -1068,11 +1068,11 @@ export default function App() {
                               </ul>
                             </div>
 
-                            <div className="mt-6 sm:mt-7 pt-5 border-t border-[#E6E0D6] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+                            <div className="mt-6 sm:mt-7 pt-5 border-t border-[#E6E0D6] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
                               <button
                                 type="button"
                                 onClick={() => handleOpenProductPage(product.id)}
-                                className="inline-flex items-center justify-center gap-2 px-4.5 py-3 sm:py-2.5 min-h-[44px] w-full sm:w-auto rounded-lg border border-[#D95D39] text-[#D95D39] hover:bg-[#D95D39] hover:text-white text-sm font-medium transition-colors"
+                                className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 min-h-[44px] w-full sm:w-auto rounded-lg border border-[#D95D39] text-[#D95D39] hover:bg-[#D95D39] hover:text-white text-sm font-medium transition-colors"
                               >
                                 <span>{content.productsSection.ctaLabel}</span>
                                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -1080,7 +1080,7 @@ export default function App() {
                               <button
                                 type="button"
                                 onClick={() => handleQuickInquiry(product.title)}
-                                className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center sm:justify-start text-sm font-medium text-[#526071] hover:text-[#1E293B] underline underline-offset-4 decoration-[#E6E0D6] hover:decoration-[#D95D39] transition-colors"
+                                className="inline-flex items-center justify-center px-5 py-3 sm:py-2.5 min-h-[44px] w-full sm:w-auto rounded-lg border border-[#E6E0D6] bg-white hover:border-[#1E293B]/35 text-[#1E293B] text-sm font-medium transition-colors whitespace-nowrap"
                               >
                                 Povpraševanje
                               </button>
@@ -1116,13 +1116,13 @@ export default function App() {
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <Reveal className="max-w-2xl">
                   {/* Single brand logo signature in Science section */}
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                     <BrandMark
                       src={content.brand.logoImage}
                       brandName={content.brand.name}
                       size="section-sm"
                     />
-                    <span aria-hidden="true" className="text-[#E6E0D6]">
+                    <span aria-hidden="true" className="hidden sm:inline text-[#E6E0D6]">
                       |
                     </span>
                     <EditableText
@@ -1243,16 +1243,16 @@ export default function App() {
               id="o-nas"
               className="scroll-mt-36 py-14 lg:py-20 bg-[#F3EFE8]/65 border-y border-[#E6E0D6]"
             >
-              <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
-                <div className="lg:col-span-7">
+              <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div className="lg:col-span-7 min-w-0">
                   {/* Single brand logo signature in About section */}
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                     <BrandMark
                       src={content.brand.logoImage}
                       brandName={content.brand.name}
                       size="section-sm"
                     />
-                    <span aria-hidden="true" className="text-[#E6E0D6]">
+                    <span aria-hidden="true" className="hidden sm:inline text-[#E6E0D6]">
                       |
                     </span>
                     <EditableText

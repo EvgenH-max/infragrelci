@@ -222,17 +222,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   return (
-    <section id="kontakt" className="scroll-mt-36 py-16 lg:py-24">
+    <section id="kontakt" className="scroll-mt-24 lg:scroll-mt-36 py-12 sm:py-16 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Left column: details */}
-          <div className="lg:col-span-5">
-            <div className="flex items-center gap-3">
+          <div className="lg:col-span-5 min-w-0">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
               {showBrandMark && (
                 <BrandMark src={logoImage} brandName={brandName} size="section-sm" />
               )}
               {showBrandMark && (
-                <span aria-hidden="true" className="text-[#E6E0D6]">
+                <span aria-hidden="true" className="hidden sm:inline text-[#E6E0D6]">
                   |
                 </span>
               )}

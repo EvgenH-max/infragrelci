@@ -101,8 +101,8 @@ export const ProductSubpage: React.FC<ProductSubpageProps> = ({
 
       {/* Main Product Hero */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-stretch">
-          <div className="lg:col-span-6 flex">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-stretch">
+          <div className="lg:col-span-6 min-w-0 flex">
             <div className="w-full rounded-2xl overflow-hidden border border-[#E6E0D6] bg-white shadow-[0_14px_38px_-18px_rgba(30,41,59,0.12)] group">
               <ProductMedia
                 src={product.image}
@@ -116,7 +116,7 @@ export const ProductSubpage: React.FC<ProductSubpageProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-6 flex flex-col justify-center">
+          <div className="lg:col-span-6 min-w-0 flex flex-col justify-center">
             <div className="flex items-center gap-2 text-xs text-[#526071] tabular-nums">
               <span className="font-semibold text-[#D95D39]">{product.index}.</span>
               <span aria-hidden="true">·</span>
